@@ -1,5 +1,5 @@
 (function () {
-  var phone = "256754971037";
+  var phone = "256782091409";
   var forms = document.querySelectorAll(".whatsapp-form");
 
   forms.forEach(function (form) {
