@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -59,187 +59,76 @@
   </header>
   <main class="registration-page">
   <section class="page-hero"><div class="section">
-    <h1>Apply for your English course</h1>
-    <p>Study at Sir Nelson IELTS and General English School in Bwaise, Kampala, or learn online. Tell us what you need and we will help you choose the right class.</p>
+    <h1>Register for a course</h1>
+    <p style="color:#173453">Choose a course and send a short enquiry to the school on WhatsApp.</p>
   </div></section>
-  <section class="section">
-    <div class="registration-layout">
-      <div class="registration-form">
-        <form id="student-application" autocomplete="on">
-          <h2>Student registration enquiry</h2>
-          <p class="intro-note">Required fields are marked with *. You can review your application before sending it to the school on WhatsApp.</p>
-          <fieldset class="registration-section">
-            <legend>Your details</legend>
-            <div class="field-grid">
-              <label class="field full-width">Full name * <input name="name" type="text" autocomplete="name" maxlength="120" required placeholder="Enter your full name"></label>
-              <label class="field">Phone or WhatsApp number * <input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required placeholder="+256 …"></label>
-              <label class="field">Country / city * <input name="country_city" type="text" autocomplete="address-level2" maxlength="100" required placeholder="e.g. Kampala, Uganda"></label>
-              <label class="field full-width">Email address (optional) <input name="email" type="email" autocomplete="email" maxlength="150" placeholder="you@example.com"></label>
-            </div>
-          </fieldset>
-          <fieldset class="registration-section">
-            <legend>Choose your course</legend>
-            <div class="field-grid">
-              <label class="field full-width">Course * <select name="program" id="course" required>
-                <option value="" selected disabled>Select a course</option>
-                <option value="General English">General English</option>
-                <option value="IELTS Training">IELTS Training</option>
-                <option value="Book Club">Book Club</option>
-                <option value="Reading and Spelling">Reading and Spelling</option>
-                <option value="International admission">International admission to study English in Uganda</option>
-                <option value="Not sure yet">Not sure yet — please advise me</option>
-              </select></label>
-              <label class="field">Study mode * <select name="mode" id="study-mode" required>
-                <option value="" selected disabled>Select study mode</option><option>Physical class in Bwaise</option><option>Online class</option><option>Either / flexible</option>
-              </select></label>
-              <label class="field">Preferred study time * <select name="study_time" required>
-                <option value="" selected disabled>Select your preference</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Flexible</option>
-              </select></label>
-              <label class="field">Preferred start date (optional) <input name="start_date" type="date"></label>
-              <label class="field">Class type (optional) <select name="class_type"><option value="">Select if known</option><option>Group class</option><option>One-on-one class</option><option>Not sure</option></select></label>
-              <label class="field full-width">Current English level <select name="level"><option>Not sure — I need a placement assessment</option><option>Book 1 / Level 0</option><option>Book 2 / Level 1</option><option>Book 3 / Level 2</option><option>Book 4 / Level 3</option><option>Book 5 / Level 4</option><option>Book 6 / Level 5</option></select></label>
-            </div>
-            <p class="form-hint">Times are in East Africa Time (EAT). The school will confirm availability, placement and fees.</p>
-          </fieldset>
-          <fieldset id="ielts-fields" class="registration-section" hidden disabled>
-            <legend>IELTS preparation</legend>
-            <div class="field-grid">
-              <label class="field">IELTS test type <select name="ielts_test"><option>Not sure</option><option>IELTS Academic</option><option>IELTS General Training</option></select></label>
-              <label class="field">Package preference <select name="ielts_package"><option>Not sure</option><option>Free trial class</option><option>Group classes</option><option>Large group classes</option><option>One-on-one classes</option></select></label>
-              <label class="field">Target band score (optional) <input name="target_score" type="text" maxlength="40" placeholder="e.g. Band 7"></label>
-              <label class="field">Previous IELTS score (if applicable) <input name="previous_score" type="text" maxlength="60" placeholder="e.g. Overall 5.5"></label>
-            </div>
-            <p class="form-hint">This is an enquiry about IELTS training, not registration for the official IELTS test.</p>
-          </fieldset>
-          <fieldset class="registration-section">
-            <legend>International admission</legend>
-            <label class="checkbox-row"><input id="international-toggle" type="checkbox" name="international" value="Yes"> I am planning to travel to Uganda to study English, or I need an admission letter.</label>
-            <fieldset id="international-fields" class="registration-section" hidden disabled>
-              <legend>International student details</legend>
-              <div class="field-grid">
-                <label class="field">Nationality <input name="nationality" maxlength="80" placeholder="Your nationality"></label>
-                <label class="field">Expected arrival date (optional) <input name="arrival_date" type="date"></label>
-                <label class="field">Intended study duration <select name="study_duration"><option>Not sure</option><option>2 months</option><option>3 months</option><option>6 months</option><option>1 year</option><option>Other</option></select></label>
-                <label class="field">Admission letter needed? <select name="admission_letter"><option>Not sure</option><option>Yes</option><option>No</option></select></label>
-              </div>
-              <p class="form-hint">The school will explain the admission process and any documents required. Do not send passport or National ID numbers here.</p>
-            </fieldset>
-          </fieldset>
-          <fieldset class="registration-section">
-            <legend>Anything else?</legend>
-            <label class="field">Study goals or questions (optional) <textarea name="message" maxlength="500" placeholder="Tell us about your goals or questions."></textarea></label>
-            <label class="checkbox-row"><input type="checkbox" name="confirm" required> I confirm these details are correct and agree that the school may contact me about my course enquiry. *</label>
-            <p class="form-hint">Your details are not stored by this form. You choose whether to send the prepared message to the school's existing WhatsApp number. Please do not enter identity-document numbers, passwords or payment information.</p>
-          </fieldset>
-          <div class="registration-actions"><button type="submit" id="review-button" disabled>Review application</button></div>
-          <noscript><p class="form-hint">Please enable JavaScript to use this form, or <a href="https://wa.me/256754971037">contact the school directly on WhatsApp</a>.</p></noscript>
-        </form>
-        <section id="application-preview" hidden aria-labelledby="preview-title" tabindex="-1">
-          <h2 id="preview-title">Review your application</h2>
-          <p class="intro-note">Check the details below. WhatsApp will open with your message ready to send. Your enquiry is not submitted until you send it there.</p>
-          <div class="preview-box" id="message-preview"></div>
-          <div class="registration-actions">
-            <a class="whatsapp-send" id="send-whatsapp" href="https://wa.me/256754971037" target="_blank" rel="noopener noreferrer">Open WhatsApp to send</a>
-            <button class="secondary" id="edit-application" type="button">Edit details</button>
-          </div>
-        </section>
-      </div>
-      <aside class="registration-aside">
-        <h2>What happens next?</h2>
-        <ol class="application-steps">
-          <li>Complete and review your enquiry.</li>
-          <li>Send the prepared message via WhatsApp.</li>
-          <li>We discuss your level, course fees and class schedule with you.</li>
-          <li>We confirm your registration and explain how to start your lessons.</li>
-        </ol>
-        <div class="contact-panel">
-          <h3>Need help choosing?</h3>
-          <p>IELTS students can ask about a free trial class. General English students can request a placement assessment. International students can ask for admission guidance.</p>
-          <p><a href="https://wa.me/256754971037">WhatsApp: +256 754 971 037</a></p>
-          <p>Visit us at Jambula Stage, after Shell, Bwaise, Kampala, Uganda.</p>
+  <section class="section"><div class="registration-layout">
+    <div class="registration-form">
+      <form id="student-application" autocomplete="on">
+        <h2>Your details</h2>
+        <div class="field-grid">
+          <label class="field full-width">Full name * <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label class="field full-width">Phone / WhatsApp * <input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="+256 …" required></label>
+          <label class="field">Course * <select name="program" id="course" required>
+            <option value="" disabled selected>Select a course</option><option>General English</option><option>IELTS Training</option><option>Book Club</option><option>Reading and Spelling</option><option>International admission</option><option>Not sure yet</option>
+          </select></label>
+          <label class="field">Study mode * <select name="mode" required>
+            <option value="" disabled selected>Select study mode</option><option>Physical classes in Bwaise</option><option>Online classes</option><option>Flexible / not sure</option>
+          </select></label>
+          <label class="field full-width" id="level-field" hidden>Starting level (optional) <select name="level">
+            <option value="">Not sure</option><option>Level 0</option><option>Level 1</option><option>Level 2</option><option>Level 3</option><option>Level 4</option><option>Level 5</option>
+          </select></label>
+          <label class="field full-width">Question or message (optional) <textarea name="message" maxlength="300" rows="3" placeholder="For example, when you want to start."></textarea></label>
         </div>
-      </aside>
+        <p class="form-hint">Your details stay in your browser until you choose to send them through WhatsApp. Do not enter identity documents or payment details.</p>
+        <div class="registration-actions"><button id="review-button" type="submit" disabled>Review enquiry</button></div>
+        <noscript><p><a href="https://wa.me/256754971037">Send a WhatsApp enquiry directly</a>.</p></noscript>
+      </form>
+      <section id="application-preview" hidden tabindex="-1" aria-labelledby="preview-title">
+        <h2 id="preview-title">Review your enquiry</h2>
+        <p>You will still need to press Send in WhatsApp.</p>
+        <div class="preview-box" id="message-preview"></div>
+        <div class="registration-actions"><a class="whatsapp-send" id="send-whatsapp" href="https://wa.me/256754971037" target="_blank" rel="noopener noreferrer">Open WhatsApp to send</a><button class="secondary" id="edit-application" type="button">Edit details</button></div>
+      </section>
     </div>
-  </section>
+    <aside class="registration-aside">
+      <h2>Not sure where to begin?</h2><p>Take a free diagnostic test for General English, IELTS, Book Club or Reading &amp; Spelling.</p>
+      <a class="button" href="diagnostic.html">Take a diagnostic test</a>
+      <div class="contact-panel"><h3>Need help?</h3><p><a href="https://wa.me/256754971037">WhatsApp: +256 754 971 037</a></p><p>Jambula Stage, after Shell, Bwaise, Kampala.</p></div>
+    </aside>
+  </div></section>
 </main>
   <footer class="footer"><div class="wrap footer-grid"><div><h3 class="footer-brand"><img class="footer-logo" src="assets/sir-nelson-logo-64.png" alt="Sir Nelson logo"> Sir Nelson International College</h3><p>Professional English programs for adult learners.</p></div><div><h3>Programs</h3><a href="ielts.html">IELTS Training</a><a href="general-english.html">General English</a><a href="book-club.html">Book Club</a><a href="videos.html">Videos</a></div><div><h3>Contact</h3><p>WhatsApp: 0754 971 037<br>Jambula Stage, after Shell, Bwaise<br>sirnelsonenglish.com</p></div></div></footer>
   <a class="floating-whatsapp" href="https://wa.me/256754971037" aria-label="Contact Sir Nelson on WhatsApp">WhatsApp</a>
   <script>
-(function () {
-  "use strict";
-  const form = document.getElementById("student-application");
-  const course = document.getElementById("course");
-  const ielts = document.getElementById("ielts-fields");
-  const international = document.getElementById("international-toggle");
-  const internationalFields = document.getElementById("international-fields");
-  const preview = document.getElementById("application-preview");
-  const messagePreview = document.getElementById("message-preview");
-  const send = document.getElementById("send-whatsapp");
-  const phone = form.elements.namedItem("phone");
-  const nameInput = form.elements.namedItem("name");
-  const locationInput = form.elements.namedItem("country_city");
-  const fields = [
-    ["name","Full name"], ["phone","Phone / WhatsApp"], ["country_city","Country / city"],
-    ["email","Email"], ["program","Course"], ["mode","Study mode"], ["study_time","Preferred time (EAT)"],
-    ["start_date","Preferred start date"], ["class_type","Class type"], ["level","Current English level"],
-    ["ielts_test","IELTS test type"], ["ielts_package","IELTS package preference"], ["target_score","Target score"],
-    ["previous_score","Previous IELTS score"], ["international","International admission enquiry"],
-    ["nationality","Nationality"], ["arrival_date","Expected arrival date"], ["study_duration","Study duration"],
-    ["admission_letter","Admission letter needed"], ["message","Goals / questions"]
-  ];
-  function showFields(fieldset, show) {
-    fieldset.hidden = !show;
-    fieldset.disabled = !show;
-  }
-  function updateSections() {
-    showFields(ielts, course.value === "IELTS Training");
-    const internationalCourse = course.value === "International admission";
-    showFields(internationalFields, international.checked || internationalCourse);
-  }
-  function validatePhone() {
-    const value = phone.value.trim();
-    const digits = value.replace(/\D/g,"");
-    phone.setCustomValidity(value && (!/^[+0-9().\s-]+$/.test(value) || digits.length < 7 || digits.length > 15)
-      ? "Enter a valid phone or WhatsApp number, including the country code if possible." : "");
-  }
-  function validateText(input, wording) {
-    input.setCustomValidity(input.value && !input.value.trim() ? wording : "");
-  }
-  course.addEventListener("change", updateSections);
-  international.addEventListener("change", updateSections);
-  phone.addEventListener("input", validatePhone);
-  nameInput.addEventListener("input", function () { validateText(nameInput, "Enter your full name."); });
-  locationInput.addEventListener("input", function () { validateText(locationInput, "Enter your country or city."); });
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    updateSections();
-    validatePhone();
-    validateText(nameInput, "Enter your full name.");
-    validateText(locationInput, "Enter your country or city.");
-    if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const lines = ["NEW COURSE REGISTRATION ENQUIRY — SIR NELSON", ""];
-    fields.forEach(function (field) {
-      const value = (data.get(field[0]) || "").trim();
-      if (value) lines.push(field[1] + ": " + value);
-    });
-    lines.push("", "I confirm that these details are correct. Please contact me about my application.");
-    const message = lines.join("\n");
-    messagePreview.textContent = message;
-    send.href = "https://wa.me/256754971037?text=" + encodeURIComponent(message);
-    form.hidden = true;
-    preview.hidden = false;
-    preview.focus();
-    preview.scrollIntoView({block:"start"});
+(() => {
+  'use strict';
+  const form=document.getElementById('student-application'), course=form.elements.program, level=form.elements.level, phone=form.elements.phone;
+  const preview=document.getElementById('application-preview'), send=document.getElementById('send-whatsapp');
+  const updateLevel=()=>{const show=course.value==='General English';document.getElementById('level-field').hidden=!show;level.disabled=!show;};
+  const params=new URLSearchParams(location.search), requested=params.get('course'), recommended=params.get('level');
+  if ([...course.options].some(o=>o.value===requested)) course.value=requested;
+  if ([...level.options].some(o=>o.value===recommended)) level.value=recommended;
+  course.addEventListener('change',updateLevel);updateLevel();
+  phone.addEventListener('input',()=>phone.setCustomValidity(''));
+  form.elements.name.addEventListener('input',()=>form.elements.name.setCustomValidity(''));
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    const name=form.elements.name.value.trim(), p=phone.value.trim(), digits=p.replace(/[^0-9]/g,'');
+    phone.setCustomValidity(!/^[+0-9().\s-]+$/.test(p)||digits.length<7||digits.length>15?'Enter a valid phone or WhatsApp number.':'');
+    form.elements.name.setCustomValidity(!name?'Enter your name.':'');
+    if(!form.reportValidity())return;
+    const lines=['Course registration enquiry','Name: '+name,'Phone: '+p,'Course: '+course.value,'Study mode: '+form.elements.mode.value];
+    if(!level.disabled&&level.value)lines.push('Starting level: '+level.value);
+    if(form.elements.message.value.trim())lines.push('Message: '+form.elements.message.value.trim());
+    const message=lines.join('\n');
+    document.getElementById('message-preview').textContent=message;
+    send.href='https://wa.me/256754971037?text='+encodeURIComponent(message);
+    form.hidden=true;preview.hidden=false;preview.focus();
   });
-  document.getElementById("edit-application").addEventListener("click", function () {
-    preview.hidden = true;
-    form.hidden = false;
-    document.getElementById("review-button").focus();
-  });
-  updateSections();
-  document.getElementById("review-button").disabled = false;
-}());
+  document.getElementById('edit-application').addEventListener('click',()=>{preview.hidden=true;form.hidden=false;form.elements.name.focus();});
+  document.getElementById('review-button').disabled=false;
+})();
 </script>
 </body>
 </html>
