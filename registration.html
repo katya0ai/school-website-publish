@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://sirnelsonenglish.com/assets/graduation-group.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261228-posters">
   <link rel="icon" type="image/png" href="assets/sir-nelson-logo-64.png">
   <link rel="apple-touch-icon" href="assets/sir-nelson-logo-180.png">
 <style>
@@ -54,7 +54,7 @@
 </head>
 <body>
   <header>
-    <div class="topbar"><div class="wrap"><span>Sir Nelson IELTS and General English School</span><span>WhatsApp: 0754 971 037 | Bwaise, Jambula Stage after Shell</span></div></div>
+    <div class="topbar"><div class="wrap"><span>Sir Nelson IELTS and General English School</span><span>WhatsApp: +256 782 091 409 | Bwaise, Jambula Stage after Shell</span></div></div>
     <nav class="nav" aria-label="Main navigation"><div class="wrap"><a class="brand" href="index.html"><img class="brand-logo" src="assets/sir-nelson-logo-64.png" alt="Sir Nelson logo"><span>Sir Nelson International College</span></a><div class="links"><a href="index.html">Home</a><a href="ielts.html">IELTS Training</a><a href="general-english.html">General English</a><a href="book-club.html">Book Club</a><a href="videos.html">Videos</a><a href="testimonials.html">Testimonials</a><a href="contact.html">Contact</a><a class="active" href="registration.html">Register</a></div></div></nav>
   </header>
   <main class="registration-page">
@@ -82,24 +82,24 @@
         </div>
         <p class="form-hint">Your details stay in your browser until you choose to send them through WhatsApp. Do not enter identity documents or payment details.</p>
         <div class="registration-actions"><button id="review-button" type="submit" disabled>Review enquiry</button></div>
-        <noscript><p><a href="https://wa.me/256754971037">Send a WhatsApp enquiry directly</a>.</p></noscript>
+        <noscript><p><a href="https://wa.me/256782091409">Send a WhatsApp enquiry directly</a>.</p></noscript>
       </form>
       <section id="application-preview" hidden tabindex="-1" aria-labelledby="preview-title">
         <h2 id="preview-title">Review your enquiry</h2>
         <p>You will still need to press Send in WhatsApp.</p>
         <div class="preview-box" id="message-preview"></div>
-        <div class="registration-actions"><a class="whatsapp-send" id="send-whatsapp" href="https://wa.me/256754971037" target="_blank" rel="noopener noreferrer">Open WhatsApp to send</a><button class="secondary" id="edit-application" type="button">Edit details</button></div>
+        <div class="registration-actions"><a class="whatsapp-send" id="send-whatsapp" href="https://wa.me/256782091409" target="_blank" rel="noopener noreferrer">Open WhatsApp to send</a><button class="secondary" id="edit-application" type="button">Edit details</button></div>
       </section>
     </div>
     <aside class="registration-aside">
       <h2>Not sure where to begin?</h2><p>Take a free diagnostic test for General English, IELTS, Book Club or Reading &amp; Spelling.</p>
       <a class="button" href="diagnostic.html">Take a diagnostic test</a>
-      <div class="contact-panel"><h3>Need help?</h3><p><a href="https://wa.me/256754971037">WhatsApp: +256 754 971 037</a></p><p>Jambula Stage, after Shell, Bwaise, Kampala.</p></div>
+      <div class="contact-panel"><h3>Need help?</h3><p><a href="https://wa.me/256782091409">WhatsApp: +256 782 091 409</a></p><p>Jambula Stage, after Shell, Bwaise, Kampala.</p></div>
     </aside>
   </div></section>
 </main>
-  <footer class="footer"><div class="wrap footer-grid"><div><h3 class="footer-brand"><img class="footer-logo" src="assets/sir-nelson-logo-64.png" alt="Sir Nelson logo"> Sir Nelson International College</h3><p>Professional English programs for adult learners.</p></div><div><h3>Programs</h3><a href="ielts.html">IELTS Training</a><a href="general-english.html">General English</a><a href="book-club.html">Book Club</a><a href="videos.html">Videos</a></div><div><h3>Contact</h3><p>WhatsApp: 0754 971 037<br>Jambula Stage, after Shell, Bwaise<br>sirnelsonenglish.com</p></div></div></footer>
-  <a class="floating-whatsapp" href="https://wa.me/256754971037" aria-label="Contact Sir Nelson on WhatsApp">WhatsApp</a>
+  <footer class="footer"><div class="wrap footer-grid"><div><h3 class="footer-brand"><img class="footer-logo" src="assets/sir-nelson-logo-64.png" alt="Sir Nelson logo"> Sir Nelson International College</h3><p>Professional English programs for adult learners.</p></div><div><h3>Programs</h3><a href="ielts.html">IELTS Training</a><a href="general-english.html">General English</a><a href="book-club.html">Book Club</a><a href="videos.html">Videos</a></div><div><h3>Contact</h3><p>WhatsApp: +256 782 091 409<br>Jambula Stage, after Shell, Bwaise<br>sirnelsonenglish.com</p></div></div></footer>
+  <a class="floating-whatsapp" href="https://wa.me/256782091409" aria-label="Contact Sir Nelson on WhatsApp">WhatsApp</a>
   <script>
 (() => {
   'use strict';
@@ -123,7 +123,7 @@
     if(form.elements.message.value.trim())lines.push('Message: '+form.elements.message.value.trim());
     const message=lines.join('\n');
     document.getElementById('message-preview').textContent=message;
-    send.href='https://wa.me/256754971037?text='+encodeURIComponent(message);
+    send.href='https://wa.me/256782091409?text='+encodeURIComponent(message);
     form.hidden=true;preview.hidden=false;preview.focus();
   });
   document.getElementById('edit-application').addEventListener('click',()=>{preview.hidden=true;form.hidden=false;form.elements.name.focus();});
