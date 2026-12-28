@@ -101,6 +101,14 @@
 }
 
 </style>
+<style>
+.share-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0 0}
+button.share-copy{display:inline-flex;align-items:center;justify-content:center;min-height:42px;width:auto;padding:8px 11px;border:1px solid #173453;border-radius:4px;background:#fff;color:#173453;font:inherit;font-size:.9rem;font-weight:700;line-height:1.3;cursor:pointer;text-align:center}
+button.share-copy:hover{background:#edf2f6}button.share-copy:focus-visible{outline:3px solid #2677b5;outline-offset:3px}
+.share-status{font-size:.85rem;color:#315c3e;font-weight:600;min-width:0}
+.share-target{scroll-margin-top:100px}
+.test-share-item{display:flex;flex-direction:column;gap:6px;min-width:0}.test-share-item>button[data-test]{flex:1}.test-share-item .share-actions{margin:0}.test-share-item .share-copy{width:100%}
+</style>
 </head>
 <body>
   <header>
@@ -126,19 +134,19 @@
           <p class="poster-lead">Guided reading, vocabulary, comprehension, clear pronunciation and discussion for adult learners.</p>
         </header>
         <div class="poster-grid poster-grid-two poster-prices">
-          <div class="poster-cell">
+          <div class="poster-cell share-target" id="book-club">
             <h3>Book Club</h3>
             <p>Read and discuss classic novels. Explore themes such as society, family, justice, courage and personal growth.</p>
             <strong class="poster-price">UGX 50,000</strong>
             <p>Per month · 9:00 am–12:00 pm EAT</p>
-            <a href="diagnostic.html?test=book">Book Club diagnostic</a>
+            <a href="diagnostic.html?test=book">Book Club diagnostic</a><div class="share-actions"><button type="button" class="share-copy" data-copy-url="book-club.html#book-club" aria-label="Copy Book Club course link">Copy course link</button><button type="button" class="share-copy" data-copy-url="diagnostic.html?test=book" aria-label="Copy Book Club diagnostic test link">Copy test link</button><span class="share-status" role="status" aria-live="polite"></span></div>
           </div>
-          <div class="poster-cell">
+          <div class="poster-cell share-target" id="reading-spelling">
             <h3>Reading &amp; Spelling</h3>
             <p>Develop accurate spelling, reading aloud, vocabulary, pronunciation and comprehension.</p>
             <strong class="poster-price">UGX 100,000</strong>
             <p>Per month · 1:30–3:30 pm EAT</p>
-            <a href="diagnostic.html?test=reading">Reading and spelling diagnostic</a>
+            <a href="diagnostic.html?test=reading">Reading and spelling diagnostic</a><div class="share-actions"><button type="button" class="share-copy" data-copy-url="book-club.html#reading-spelling" aria-label="Copy Reading and Spelling course link">Copy course link</button><button type="button" class="share-copy" data-copy-url="diagnostic.html?test=reading" aria-label="Copy Reading and Spelling diagnostic test link">Copy test link</button><span class="share-status" role="status" aria-live="polite"></span></div>
           </div>
         </div>
         <div class="poster-actions"><a class="poster-button" href="registration.html">Register or enquire</a></div>
@@ -194,6 +202,23 @@
   </main>
   <footer class="footer"><div class="wrap footer-grid"><div><h3 class="footer-brand"><img class="footer-logo" src="assets/sir-nelson-logo-64.png" alt="Sir Nelson logo"> Sir Nelson International College</h3><p>Professional English programs for adult learners.</p></div><div><h3>Programs</h3><a href="ielts.html">IELTS Training</a><a href="general-english.html">General English</a><a href="book-club.html">Book Club</a><a href="videos.html">Videos</a></div><div><h3>Contact</h3><p>WhatsApp: +256 782 091 409<br>Jambula Stage, after Shell, Bwaise<br>sirnelsonenglish.com</p></div></div></footer>
   <a class="floating-whatsapp" href="https://wa.me/256782091409" aria-label="Contact Sir Nelson on WhatsApp">WhatsApp</a>
+<script>
+(function(){
+  const timers=new WeakMap();
+  document.addEventListener("click",async function(e){
+    const button=e.target.closest("button[data-copy-url]");
+    if(!button)return;
+    const url=new URL(button.dataset.copyUrl,"https://sirnelsonenglish.com/").href;
+    let copied=false;
+    try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);copied=true;}}catch(_){}
+    if(!copied){const field=document.createElement("textarea");field.value=url;field.setAttribute("readonly","");field.style.cssText="position:fixed;left:-9999px;top:0";document.body.append(field);field.select();try{copied=document.execCommand("copy");}catch(_){}field.remove();button.focus();}
+    const status=button.parentElement.querySelector(".share-status");
+    clearTimeout(timers.get(button.parentElement));
+    if(copied){if(status)status.textContent="Link copied!";timers.set(button.parentElement,setTimeout(()=>{if(status)status.textContent="";},3000));}
+    else{if(status)status.textContent="Copy the link manually:";const old=button.parentElement.querySelector(".share-manual");if(old)old.remove();const input=document.createElement("input");input.className="share-manual";input.readOnly=true;input.value=url;input.setAttribute("aria-label","Link to copy");input.style.cssText="width:100%;font:inherit;padding:6px;border:1px solid #173453";button.parentElement.append(input);input.focus();input.select();}
+  });
+})();
+</script>
 </body>
 </html>
 
