@@ -850,3 +850,70 @@ textarea {
     font-size: 0.9rem;
   }
 }
+
+/* Accessible, monochrome course posters. Text stays selectable and reflows on phones. */
+.course-poster {
+  color: #141414;
+  background: #fff;
+  border: 1px solid #292929;
+  padding: clamp(20px, 4.2vw, 46px);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  border-radius: 0;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+.course-poster h2, .course-poster h3 { color: #141414; line-height: 1.13; }
+.course-poster h2 { font-size: clamp(1.9rem, 4.8vw, 3.4rem); font-weight: 700; letter-spacing: -0.025em; margin: 0 0 .35em; }
+.course-poster h3 { font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: 700; margin: 0 0 .5em; }
+.course-poster p { color: #242424; font-size: 1rem; margin: 0 0 .65em; }
+.course-poster a { color: #141414; text-decoration: underline; text-underline-offset: .18em; font-weight: 700; }
+.course-poster .poster-heading { margin: 0 0 24px; }
+.course-poster .poster-school { color: #333; font-size: .93rem; line-height: 1.25; font-weight: 700; margin: 0 0 15px; }
+.course-poster .poster-subtitle { font-size: clamp(1.25rem, 3vw, 2rem); font-weight: 700; line-height: 1.2; margin: 0 0 .6em; }
+.course-poster .poster-lead { color: #222; font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 760px; }
+.course-poster .poster-grid { display: grid; gap: 1px; background: #333; border: 1px solid #333; }
+.course-poster .poster-grid-two { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.course-poster .poster-grid-three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.course-poster .poster-grid-four { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.course-poster .poster-cell { min-width: 0; background: #fff; padding: clamp(15px, 2.5vw, 25px); }
+.course-poster .poster-cell p:last-child { margin-bottom: 0; }
+.course-poster .poster-aims .poster-cell { display: flex; flex-direction: column; }
+.course-poster .poster-aims .poster-cell p:last-child { margin-top: auto; padding-top: .5em; }
+.course-poster .poster-facts { margin: 22px 0 0; }
+.course-poster .poster-facts p { margin: 0 0 .55em; }
+.course-poster .poster-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.course-poster .poster-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 10px 17px; background: #151515; color: #fff;
+  border: 1px solid #151515; border-radius: 0; font-weight: 700; text-decoration: none;
+}
+.course-poster .poster-button:hover { background: #fff; color: #151515; }
+.course-poster a:focus-visible { outline: 3px solid #2767a0; outline-offset: 3px; }
+.course-poster .poster-illustrated { display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(15px, 3vw, 36px); align-items: center; }
+.course-poster .poster-illustration { width: 100%; height: auto; display: block; max-width: 100%; object-fit: contain; }
+.course-poster .poster-price { display: block; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.1; color: #141414; margin: 12px 0 7px; }
+.course-poster.compact-poster { padding: clamp(18px, 3vw, 30px); }
+.course-poster.compact-poster h2 { font-size: clamp(1.5rem, 2.9vw, 2.15rem); }
+
+/* Plain text schedule and course overview, while retaining the school's navigation and logo. */
+#programs .sn-course-grid .card, .sn-schedule .card { border-radius: 0; border-color: #b7b7b7; background: #fff; box-shadow: none; }
+#programs .sn-course-grid .card h3, .sn-schedule .card h3, .sn-schedule .sn-price { color: #141414; }
+#programs .sn-course-grid .card p, .sn-schedule .card p { color: #242424; }
+#programs .sn-course-grid .card a { text-decoration: underline; text-underline-offset: .18em; }
+@media(max-width: 900px) {
+  .course-poster .poster-grid-four, .course-poster .poster-grid-three { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .course-poster .poster-illustrated { grid-template-columns: 1fr 1fr; }
+}
+@media(max-width: 570px) {
+  .course-poster { padding: 19px; }
+  .course-poster .poster-grid-two, .course-poster .poster-grid-three, .course-poster .poster-grid-four,
+  .course-poster .poster-illustrated { grid-template-columns: minmax(0,1fr); }
+  .course-poster .poster-heading { margin-bottom: 18px; }
+  .course-poster .poster-illustration { width: min(100%, 300px); margin: 0 auto; }
+  .course-poster .poster-actions .poster-button { width: 100%; }
+}
+@media print {
+  .course-poster { break-inside: avoid; background: #fff; color: #000; }
+  .course-poster .poster-button { background: #fff; color: #000; }
+}
