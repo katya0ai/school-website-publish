@@ -60,7 +60,7 @@
   <main class="registration-page">
   <section class="page-hero"><div class="section">
     <h1>Register for a course</h1>
-    <p style="color:#173453">Choose a course and send a short enquiry to the school on WhatsApp.</p>
+    <p style="color:#173453">Choose a course, complete your details and send your registration to the school on WhatsApp.</p>
   </div></section>
   <section class="section"><div class="registration-layout">
     <div class="registration-form">
@@ -80,15 +80,15 @@
           </select></label>
           <label class="field full-width">Question or message (optional) <textarea name="message" maxlength="300" rows="3" placeholder="For example, when you want to start."></textarea></label>
         </div>
-        <p class="form-hint">Your details stay in your browser until you choose to send them through WhatsApp. Do not enter identity documents or payment details.</p>
-        <div class="registration-actions"><button id="review-button" type="submit" disabled>Review enquiry</button></div>
+        <p class="form-hint">After completing the form, select Continue to WhatsApp. Your registration details will appear in a message addressed to Sir Nelson School (+256 782 091 409). Press Send in WhatsApp to complete your registration. Do not enter identity documents or payment details.</p>
+        <div class="registration-actions"><button id="review-button" type="submit" disabled>Continue to WhatsApp</button></div>
         <noscript><p><a href="https://wa.me/256782091409">Send a WhatsApp enquiry directly</a>.</p></noscript>
       </form>
       <section id="application-preview" hidden tabindex="-1" aria-labelledby="preview-title">
-        <h2 id="preview-title">Review your enquiry</h2>
-        <p>You will still need to press Send in WhatsApp.</p>
+        <h2 id="preview-title">Send your registration in WhatsApp</h2>
+        <p>Your message has been prepared, but it has not been sent. Press Send in WhatsApp so the school can receive your registration.</p>
         <div class="preview-box" id="message-preview"></div>
-        <div class="registration-actions"><a class="whatsapp-send" id="send-whatsapp" href="https://wa.me/256782091409" target="_blank" rel="noopener noreferrer">Open WhatsApp to send</a><button class="secondary" id="edit-application" type="button">Edit details</button></div>
+        <div class="registration-actions"><a class="whatsapp-send" id="send-whatsapp" href="https://wa.me/256782091409" target="_blank" rel="noopener noreferrer">Open WhatsApp again</a><button class="secondary" id="edit-application" type="button">Edit details</button></div>
       </section>
     </div>
     <aside class="registration-aside">
@@ -118,13 +118,14 @@
     phone.setCustomValidity(!/^[+0-9().\s-]+$/.test(p)||digits.length<7||digits.length>15?'Enter a valid phone or WhatsApp number.':'');
     form.elements.name.setCustomValidity(!name?'Enter your name.':'');
     if(!form.reportValidity())return;
-    const lines=['Course registration enquiry','Name: '+name,'Phone: '+p,'Course: '+course.value,'Study mode: '+form.elements.mode.value];
+    const lines=['New student registration','Name: '+name,'Phone: '+p,'Course: '+course.value,'Study mode: '+form.elements.mode.value];
     if(!level.disabled&&level.value)lines.push('Starting level: '+level.value);
     if(form.elements.message.value.trim())lines.push('Message: '+form.elements.message.value.trim());
     const message=lines.join('\n');
     document.getElementById('message-preview').textContent=message;
     send.href='https://wa.me/256782091409?text='+encodeURIComponent(message);
     form.hidden=true;preview.hidden=false;preview.focus();
+    window.location.assign(send.href);
   });
   document.getElementById('edit-application').addEventListener('click',()=>{preview.hidden=true;form.hidden=false;form.elements.name.focus();});
   document.getElementById('review-button').disabled=false;
